@@ -1,65 +1,18 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, CircuitBoard, GraduationCap, Lightbulb, NotebookPen, Route, School, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { areas,courses } from "@/lib/curriculum";
+import { loadArticles,WP } from "@/lib/wp";
+import { CourseCard, Icon, PublicShell, SectionHead } from "@/components/ui";
+export default async function Home(){
+  const {articles}=await loadArticles();
+  return <PublicShell>
+    <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><span className="pill"><span className="live-dot"/> Campus LPX · Tecnología</span><h1>El conocimiento<br/>se convierte en <span>creación.</span></h1><p>Aprende tecnología a tu ritmo. Comprende conceptos, practica, demuestra lo que sabes y construye proyectos que resuelven problemas reales.</p><div className="hero-actions"><Link className="btn primary" href="/campus">Comenzar a aprender <ArrowRight size={19}/></Link><Link className="btn glass" href="#rutas">Explorar rutas <ArrowUpRight size={17}/></Link></div><div className="hero-foot"><span><CheckCircle2 size={16}/> Desde cero</span><span><CheckCircle2 size={16}/> Enfoque práctico</span><span><CheckCircle2 size={16}/> Acceso piloto gratuito</span></div></div>
+    <div className="hero-visual"><div className="hero-panel"><div className="panel-top"><div className="dots"><i/><i/><i/></div><span>LPX / Laboratorio</span><CircuitBoard size={17}/></div><div className="panel-screen"><div className="panel-head"><span className="panel-icon"><CircuitBoard size={28}/></span><div><div className="tiny">RUTA DE TECNOLOGÍA</div><strong>Arduino desde cero</strong></div></div><div className="lesson-mini"><div className="mini-step"><span className="mini-check"><CheckCircle2 size={16}/></span><div><small>01 · Concepto</small><b>Comprende el circuito</b></div></div><div className="mini-step"><span className="mini-num">02</span><div><small>02 · Práctica</small><b>Programa tu primer LED</b></div></div><div className="mini-step"><span className="mini-num">03</span><div><small>03 · Proyecto</small><b>Construye una solución</b></div></div></div><div className="code-preview"><span>{"// Tu primera creación"}</span><pre><b>void</b> setup() &#123;<br/>&nbsp; pinMode(LED_BUILTIN, <em>OUTPUT</em>);<br/>&#125;</pre></div><div className="panel-bottom"><span><Sparkles size={15}/> Aprendizaje por competencias</span><span>LPX</span></div></div></div><div className="float-card"><Lightbulb size={22}/><span><strong>Comprende primero.</strong><small>La práctica hace la diferencia.</small></span></div></div></div></section>
+    <section id="rutas" className="wrap section"><SectionHead label="CAMPUS TECNOLÓGICO" title="Elige tu camino de aprendizaje" description="Comienza por una base sólida y continúa hacia el área que más te interesa."/><div className="area-grid">{areas.map(a=><Link href={a.slug?"/cursos/"+a.slug:a.link!} key={a.name} className="area-card"><span className={"icon-box "+a.color}><Icon name={a.icon}/></span><div><h3>{a.name}</h3><p>{a.desc}</p><span className="small-link">{a.slug?"Ruta LPX":"Recursos del blog"} <ArrowUpRight size={13}/></span></div></Link>)}</div></section>
+    <section className="section soft"><div className="wrap"><div className="section-row"><SectionHead label="APRENDIZAJE GUIADO" title="De la teoría a tu primer proyecto" description="Un curso completo para explorar el piloto y nuevas rutas en desarrollo."/><Link href="/campus" className="btn secondary">Mi aprendizaje <ArrowRight size={16}/></Link></div><div className="course-grid">{courses.map(c=><CourseCard key={c.slug} course={c}/>)}</div></div></section>
+    <section className="wrap section method"><div><SectionHead label="MOTOR LPX" title="No se trata de memorizar. Se trata de comprender." description="Cada lección tiene una intención pedagógica: aprender un concepto breve, resolver una pregunta, ponerlo en práctica y explicar lo que hiciste."/><Link href="/aprender/arduino" className="btn primary">Probar una lección <ArrowRight size={17}/></Link></div><div className="method-steps">{[{I:BookOpen,t:"Comprende",d:"Conceptos cortos y ejemplos que conectan con el mundo real."},{I:NotebookPen,t:"Practica",d:"Un reto concreto y criterios claros de evidencia."},{I:CheckCircle2,t:"Demuestra",d:"Evaluación con retroalimentación y oportunidad de mejorar."},{I:Route,t:"Avanza",d:"Siguiente paso recomendado según lo que ya completaste."}].map(({I,t,d},i)=><div key={t}><span className="step-index">{i+1}</span><I size={23}/><div><h3>{t}</h3><p>{d}</p></div></div>)}</div></section>
+    <section className="section soft"><div className="wrap"><div className="section-row"><SectionHead label="BIBLIOTECA ORIGINAL" title="Explora lo que ya hemos creado" description="Artículos de Dígame Licenciado en WordPress, conectados con el campus."/><Link href="/blog" className="btn secondary">Ver biblioteca <ArrowRight size={16}/></Link></div><div className="article-grid">{articles.slice(0,3).map(a=><article className="article-card" key={a.id}><span className="eyebrow accent">{a.category}</span><h3>{a.title}</h3><p>{a.excerpt}</p><a href={a.link} target="_blank" rel="noreferrer" className="card-link">Leer en WordPress <ArrowUpRight size={16}/></a></article>)}</div></div></section>
+    <section className="wrap section"><div className="section-head center"><span className="eyebrow accent">APRENDER EN COMUNIDAD</span><h2>Una plataforma, diferentes formas de participar.</h2></div><div className="roles-grid"><div><span className="icon-box mint"><GraduationCap/></span><h3>Estudiantes</h3><p>Tu ruta, progreso, retos y portafolio de aprendizaje.</p><Link className="card-link" href="/campus">Entrar al campus <ArrowRight size={16}/></Link></div><div><span className="icon-box blue"><School/></span><h3>Profesores</h3><p>Diseña cursos por competencias y acompaña a quienes aprenden.</p><Link className="card-link" href="/docentes">Estudio docente <ArrowRight size={16}/></Link></div><div><span className="icon-box violet"><Users/></span><h3>Comunidad Zona Tech</h3><p>Talleres, proyectos y encuentros de tecnología en la región.</p><a className="card-link" href={WP+"/eventos-locales/"}>Explorar eventos <ArrowUpRight size={16}/></a></div></div><div className="cta"><span className="cta-icon"><GraduationCap size={38}/></span><div><h2>Empieza por lo que sabes. Construye lo que imaginas.</h2><p>El piloto del campus ya está listo para explorar.</p></div><Link href="/campus" className="btn primary">Abrir campus <ArrowRight size={17}/></Link></div></section>
+    <div className="wrap trusted"><ShieldCheck size={18}/> El piloto guarda el progreso únicamente en tu navegador hasta que se active el registro seguro.</div>
+  </PublicShell>
 }

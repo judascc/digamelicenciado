@@ -1,0 +1,19 @@
+import Link from "next/link";
+import {LockKeyhole} from "lucide-react";
+import {CampusShell,PublicShell} from "@/components/ui";
+import {identity} from "@/lib/backend";
+import AdminDashboard from "@/components/AdminDashboard";
+import {review} from "./actions";
+export const dynamic="force-dynamic";
+export const metadata={title:"Administración privada",robots:{index:false,follow:false}};
+export default async function Admin(){const s=await identity();if(!s?.isAdmin)return <PublicShell><section className="wrap section access-wrap"><div className="panel access-card"><span className="icon-box mint"><LockKeyhole size={30}/></span><h1>Administración privada</h1><p>El Super Admin solo está disponible para el propietario autorizado. No se incluyen datos internos en la vista previa pública.</p><Link href="/acceso" className="btn primary block">Acceder con cuenta</Link><Link href="/demo/admin" className="btn secondary block">Ver estructura de administración</Link></div></section></PublicShell>;
+ const client=s.supabase;
+ const [students,teachers,progress,applications,drafts]=await Promise.all([
+ client.from("dl_profiles").select("*",{count:"exact",head:true}).eq("role","student"),
+ client.from("dl_profiles").select("*",{count:"exact",head:true}).eq("role","teacher"),
+ client.from("dl_progress").select("*",{count:"exact",head:true}).eq("completed",true),
+ client.from("dl_teacher_applications").select("*",{count:"exact",head:true}).eq("status","pending"),
+ client.from("dl_course_drafts").select("*",{count:"exact",head:true}).eq("status","pending"),
+ ]);
+ const [queue,courseQueue]=await Promise.all([client.from("dl_teacher_applications").select("user_id,area,bio,created_at").eq("status","pending").order("created_at").limit(25),client.from("dl_course_drafts").select("id,title,area,content,created_at").eq("status","pending").order("created_at").limit(25)]);
+ return <CampusShell role="admin"><AdminDashboard preview={false} data={{students:students.error?null:students.count,teachers:teachers.error?null:teachers.count,progress:progress.error?null:progress.count,applications:applications.error?null:applications.count,drafts:drafts.error?null:drafts.count,revenue:null}}/><section className="dashboard-section"><h2>Cola de revisión</h2><div className="panel"><h3>Solicitudes docentes</h3>{queue.error?<p>No se pudo cargar la cola.</p>:queue.data?.length?queue.data.map(item=><div className="module-row" key={item.user_id}><div style={{flex:1,minWidth:0}}><b>{item.area}</b><p>{item.bio}</p></div><form action={review}><input type="hidden" name="type" value="teacher"/><input type="hidden" name="id" value={item.user_id}/><button className="btn primary sm" name="decision" value="approve">Aprobar</button> <button className="btn secondary sm" name="decision" value="reject">Rechazar</button></form></div>):<p>No hay solicitudes pendientes.</p>}</div><div className="panel" style={{marginTop:12}}><h3>Cursos propuestos</h3><p>Aprobar el borrador no publica el curso; queda para revisión y versionado curricular.</p>{courseQueue.error?<p>No se pudo cargar la cola.</p>:courseQueue.data?.length?courseQueue.data.map(item=><div className="module-row" key={item.id}><div style={{flex:1,minWidth:0}}><b>{item.title}</b><p>{item.area}</p><details><summary>Leer contenido</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",maxHeight:320,overflow:"auto"}}>{JSON.stringify(item.content,null,2)}</pre></details></div><form action={review}><input type="hidden" name="type" value="draft"/><input type="hidden" name="id" value={item.id}/><button className="btn primary sm" name="decision" value="approve">Aprobar</button> <button className="btn secondary sm" name="decision" value="reject">Rechazar</button></form></div>):<p>No hay borradores pendientes.</p>}</div></section></CampusShell>}

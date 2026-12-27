@@ -1,0 +1,325 @@
+{
+  "retrieved": "2026-12-27",
+  "totalPosts": 46,
+  "totalPages": 29,
+  "categories": [
+    {
+      "id": 1074,
+      "name": "Diseño",
+      "slug": "diseno",
+      "count": 4,
+      "link": "https://digamelicenciado2021.wordpress.com/category/diseno/"
+    },
+    {
+      "id": 1305,
+      "name": "educación",
+      "slug": "educacion",
+      "count": 1,
+      "link": "https://digamelicenciado2021.wordpress.com/category/educacion/"
+    },
+    {
+      "id": 56598,
+      "name": "Electricidad",
+      "slug": "electricidad",
+      "count": 4,
+      "link": "https://digamelicenciado2021.wordpress.com/category/electricidad/"
+    },
+    {
+      "id": 17671,
+      "name": "Electronica",
+      "slug": "electronica",
+      "count": 7,
+      "link": "https://digamelicenciado2021.wordpress.com/category/electronica/"
+    },
+    {
+      "id": 79,
+      "name": "Hardware",
+      "slug": "hardware",
+      "count": 5,
+      "link": "https://digamelicenciado2021.wordpress.com/category/hardware/"
+    },
+    {
+      "id": 3531,
+      "name": "Informatica",
+      "slug": "informatica",
+      "count": 5,
+      "link": "https://digamelicenciado2021.wordpress.com/category/informatica/"
+    },
+    {
+      "id": 56298,
+      "name": "Mecanica",
+      "slug": "mecanica",
+      "count": 4,
+      "link": "https://digamelicenciado2021.wordpress.com/category/mecanica/"
+    },
+    {
+      "id": 22122613,
+      "name": "Plataformas Web",
+      "slug": "plataformas-web",
+      "count": 1,
+      "link": "https://digamelicenciado2021.wordpress.com/category/plataformas-web/"
+    },
+    {
+      "id": 4773,
+      "name": "Programación",
+      "slug": "programacion",
+      "count": 5,
+      "link": "https://digamelicenciado2021.wordpress.com/category/programacion/"
+    },
+    {
+      "id": 1771,
+      "name": "Sin categoría",
+      "slug": "sin-categoria",
+      "count": 10,
+      "link": "https://digamelicenciado2021.wordpress.com/category/sin-categoria/"
+    },
+    {
+      "id": 19978313,
+      "name": "Software Local",
+      "slug": "software-local",
+      "count": 3,
+      "link": "https://digamelicenciado2021.wordpress.com/category/software-local/"
+    },
+    {
+      "id": 39885,
+      "name": "sonido",
+      "slug": "sonido",
+      "count": 1,
+      "link": "https://digamelicenciado2021.wordpress.com/category/sonido/"
+    }
+  ],
+  "articles": [
+    {
+      "id": 891,
+      "title": "🖨️ Impresión 3D: Cómo Está Cambiando la Forma en que Fabricamos y Diseñamos Productos 🚀",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/07/21/%f0%9f%96%a8%ef%b8%8f-impresion-3d-como-esta-cambiando-la-forma-en-que-fabricamos-y-disenamos-productos-%f0%9f%9a%80/",
+      "excerpt": "🌎 Una nueva forma de crear en la era digital Durante muchos años, fabricar un producto significaba depender de grandes fábricas, maquinaria especializada y procesos industriales complejos. Hoy, gracias a la tecnología digital, la manera de crear objetos está cambiando. La impresión 3D ha llegado como una nueva herramienta que permite transformar una idea creada […]",
+      "category": "Diseño"
+    },
+    {
+      "id": 885,
+      "title": "🔧 Fundamentos de la Mecánica Moderna: ¿Qué Sigue Después de los Motores Tradicionales? ⚙️🚀",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/06/01/que-sigue-despues-de-los-motores-tradicionales/",
+      "excerpt": "Durante más de un siglo, los motores de combustión interna han sido el corazón de automóviles, motocicletas, maquinaria industrial y sistemas de transporte. Sin embargo, el avance tecnológico, las nuevas necesidades energéticas y la preocupación por el medio ambiente 🌱 están impulsando una transformación sin precedentes en el mundo de la mecánica. La pregunta ya […]",
+      "category": "Mecanica"
+    },
+    {
+      "id": 881,
+      "title": "🤖 La Revolución de la Inteligencia Artificial: ¿Cómo Está Cambiando Nuestra Vida Diaria? 🌍",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/21/%f0%9f%a4%96-la-revolucion-de-la-inteligencia-artificial-como-esta-cambiando-nuestra-vida-diaria-%f0%9f%8c%8d/",
+      "excerpt": "La Inteligencia Artificial (IA) es una de las tecnologías más transformadoras de la era moderna. Desde sus primeras aplicaciones en los laboratorios hasta convertirse en una herramienta fundamental en nuestra vida diaria, la IA está revolucionando la forma en que vivimos, trabajamos y nos relacionamos con el mundo. Pero, ¿qué es realmente la inteligencia artificial […]",
+      "category": "Sin categoría"
+    },
+    {
+      "id": 876,
+      "title": "📝 Uso Básico de Google Docs: Cómo Empezar a Crear Documentos en la Nube ☁️",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/20/%f0%9f%93%9d-uso-basico-de-google-docs-como-empezar-a-crear-documentos-en-la-nube-%e2%98%81%ef%b8%8f/",
+      "excerpt": "En el mundo digital actual, tener acceso a herramientas en la nube para crear, editar y compartir documentos es fundamental. Google Docs es una de las aplicaciones más populares y útiles para este propósito, permitiendo a los usuarios crear documentos de texto de forma gratuita, colaborativa y segura. En este artículo, aprenderás los conceptos básicos […]",
+      "category": "Plataformas Web"
+    },
+    {
+      "id": 871,
+      "title": "🔧 Herramientas Básicas de Mecánica: Lo que Todo Aficionado Debe Saber ⚙️",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/17/%f0%9f%94%a7-herramientas-basicas-de-mecanica-lo-que-todo-aficionado-debe-saber-%e2%9a%99%ef%b8%8f/",
+      "excerpt": "La mecánica es una disciplina fundamental para entender cómo funcionan las máquinas y los vehículos. Si eres un aficionado a la mecánica, tener el conocimiento adecuado sobre las herramientas básicas es esencial para realizar reparaciones y proyectos de forma efectiva y segura. En este artículo, exploraremos las herramientas más comunes y útiles que todo aficionado […]",
+      "category": "Mecanica"
+    },
+    {
+      "id": 867,
+      "title": "💻 Conociendo las Partes del Computador: Una Guía Completa para Principiantes 🧠⚙️",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/15/%f0%9f%92%bb-conociendo-las-partes-del-computador-una-guia-completa-para-principiantes-%f0%9f%a7%a0%e2%9a%99%ef%b8%8f-2/",
+      "excerpt": "Hoy en día, el computador es una herramienta esencial en nuestra vida diaria 🌍. Lo usamos para estudiar 📚, trabajar 💼, comunicarnos 📱 y hasta entretenernos 🎮. Pero… ¿realmente sabes qué hay dentro de él y cómo funciona? En esta guía aprenderás de forma clara, técnica y desde cero cuáles son las partes principales de […]",
+      "category": "Informatica"
+    },
+    {
+      "id": 842,
+      "title": "💻 Conociendo las Partes del Computador: Una Guía Completa para Principiantes 🧠⚙️",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/13/%f0%9f%92%bb-conociendo-las-partes-del-computador-una-guia-completa-para-principiantes-%f0%9f%a7%a0%e2%9a%99%ef%b8%8f/",
+      "excerpt": "Hoy en día, el computador es una herramienta esencial en nuestra vida diaria 🌍. Lo usamos para estudiar 📚, trabajar 💼, comunicarnos 📱 y hasta entretenernos 🎮. Pero… ¿realmente sabes qué hay dentro de él y cómo funciona? En esta guía aprenderás de forma clara, técnica y desde cero cuáles son las partes principales de […]",
+      "category": "Hardware"
+    },
+    {
+      "id": 838,
+      "title": "🔌 Introducción a la Electrónica Básica: Aprende Desde Cero ⚙️",
+      "link": "https://digamelicenciado2021.wordpress.com/2026/04/10/%f0%9f%94%8c-introduccion-a-la-electronica-basica-aprende-desde-cero-%e2%9a%99%ef%b8%8f/",
+      "excerpt": "La electrónica es una de las bases del mundo tecnológico actual 🌍. Desde tu celular 📱 hasta sistemas avanzados como robots 🤖 o inteligencia artificial, todo funciona gracias a circuitos electrónicos. Si quieres iniciar en este campo, estás en el lugar correcto. En este artículo aprenderás los fundamentos esenciales de la electrónica básica, explicados de […]",
+      "category": "Electronica"
+    }
+  ],
+  "pages": [
+    {
+      "id": 899,
+      "slug": "entrar-a-lpx",
+      "link": "https://digamelicenciado2021.wordpress.com/entrar-a-lpx/",
+      "title": "Entrar a LPX"
+    },
+    {
+      "id": 785,
+      "slug": "servicios-profesionales",
+      "link": "https://digamelicenciado2021.wordpress.com/servicios-profesionales/",
+      "title": "Servicios Profesionales"
+    },
+    {
+      "id": 784,
+      "slug": "campus-presencial",
+      "link": "https://digamelicenciado2021.wordpress.com/campus-presencial/",
+      "title": "Campus Presencial"
+    },
+    {
+      "id": 782,
+      "slug": "tienda-dl",
+      "link": "https://digamelicenciado2021.wordpress.com/tienda-dl/",
+      "title": "Tienda DL"
+    },
+    {
+      "id": 734,
+      "slug": "hardware-2",
+      "link": "https://digamelicenciado2021.wordpress.com/hardware-2/",
+      "title": "Hardware"
+    },
+    {
+      "id": 733,
+      "slug": "software",
+      "link": "https://digamelicenciado2021.wordpress.com/software/",
+      "title": "Software"
+    },
+    {
+      "id": 731,
+      "slug": "tecnovibes-r4",
+      "link": "https://digamelicenciado2021.wordpress.com/tecnovibes-r4/",
+      "title": "TecnoVibes R4"
+    },
+    {
+      "id": 729,
+      "slug": "educator",
+      "link": "https://digamelicenciado2021.wordpress.com/educator/",
+      "title": "Educator"
+    },
+    {
+      "id": 696,
+      "slug": "eventos-locales",
+      "link": "https://digamelicenciado2021.wordpress.com/eventos-locales/",
+      "title": "Eventos Locales"
+    },
+    {
+      "id": 583,
+      "slug": "campus-virtual",
+      "link": "https://digamelicenciado2021.wordpress.com/campus-virtual/",
+      "title": "Campus Virtual"
+    },
+    {
+      "id": 497,
+      "slug": "revolucion-4-0",
+      "link": "https://digamelicenciado2021.wordpress.com/revolucion-4-0/",
+      "title": "Revolución 4.0"
+    },
+    {
+      "id": 361,
+      "slug": "comida-perros",
+      "link": "https://digamelicenciado2021.wordpress.com/comida-perros/",
+      "title": "Comida perros"
+    },
+    {
+      "id": 360,
+      "slug": "fuente-de-alimentacion",
+      "link": "https://digamelicenciado2021.wordpress.com/fuente-de-alimentacion/",
+      "title": "Fuente de Alimentación"
+    },
+    {
+      "id": 358,
+      "slug": "seguidor-de-linea",
+      "link": "https://digamelicenciado2021.wordpress.com/seguidor-de-linea/",
+      "title": "Seguidor de Linea"
+    },
+    {
+      "id": 355,
+      "slug": "actividades-interactivas",
+      "link": "https://digamelicenciado2021.wordpress.com/actividades-interactivas/",
+      "title": "Actividades Interactivas"
+    },
+    {
+      "id": 327,
+      "slug": "informatica-2",
+      "link": "https://digamelicenciado2021.wordpress.com/informatica-2/",
+      "title": "Informatica"
+    },
+    {
+      "id": 301,
+      "slug": "hardware",
+      "link": "https://digamelicenciado2021.wordpress.com/hardware/",
+      "title": "Hardware"
+    },
+    {
+      "id": 299,
+      "slug": "software-online",
+      "link": "https://digamelicenciado2021.wordpress.com/software-online/",
+      "title": "Software Online"
+    },
+    {
+      "id": 297,
+      "slug": "software-local",
+      "link": "https://digamelicenciado2021.wordpress.com/software-local/",
+      "title": "Software Local"
+    },
+    {
+      "id": 142,
+      "slug": "programacion",
+      "link": "https://digamelicenciado2021.wordpress.com/programacion/",
+      "title": "Programación"
+    },
+    {
+      "id": 139,
+      "slug": "mecanica",
+      "link": "https://digamelicenciado2021.wordpress.com/mecanica/",
+      "title": "Mecanica"
+    },
+    {
+      "id": 136,
+      "slug": "diseno",
+      "link": "https://digamelicenciado2021.wordpress.com/diseno/",
+      "title": "Diseño"
+    },
+    {
+      "id": 133,
+      "slug": "electricidad",
+      "link": "https://digamelicenciado2021.wordpress.com/electricidad/",
+      "title": "Electricidad"
+    },
+    {
+      "id": 129,
+      "slug": "electronica",
+      "link": "https://digamelicenciado2021.wordpress.com/electronica/",
+      "title": "Electronica"
+    },
+    {
+      "id": 66,
+      "slug": "mayland",
+      "link": "https://digamelicenciado2021.wordpress.com/mayland/",
+      "title": "Galería"
+    },
+    {
+      "id": 6,
+      "slug": "home",
+      "link": "https://digamelicenciado2021.wordpress.com/",
+      "title": "Dígame Licenciado"
+    },
+    {
+      "id": 7,
+      "slug": "blog",
+      "link": "https://digamelicenciado2021.wordpress.com/blog/",
+      "title": "Blog"
+    },
+    {
+      "id": 8,
+      "slug": "contact",
+      "link": "https://digamelicenciado2021.wordpress.com/contact/",
+      "title": "Contacto"
+    },
+    {
+      "id": 9,
+      "slug": "about",
+      "link": "https://digamelicenciado2021.wordpress.com/about/",
+      "title": "Nosotros&#8230;"
+    }
+  ]
+}
