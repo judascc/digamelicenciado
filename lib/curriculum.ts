@@ -43,8 +43,572 @@ const web: Course={slug:"web",title:"Tu primera web",area:"Desarrollo web",level
 {id:"w1",title:"Estructura, estilo y comportamiento",minutes:9,concept:"HTML define la estructura y el significado del contenido; CSS controla su presentación; JavaScript gestiona lógica e interacción. Separarlos permite mantener y mejorar una página.",bullets:["El encabezado h1 describe el tema principal.","Un enlace lleva a otra página; un botón ejecuta una acción.","Diseña primero para que el contenido sea entendible sin estilo."],example:{label:"HTML semántico",code:"<main>\n  <h1>Mi proyecto</h1>\n  <p>Construí una página accesible.</p>\n  <a href='/'>Inicio</a>\n</main>"},practice:"Esboza una página para mostrar tu proyecto: encabezado, descripción y enlace. Explica qué parte corresponde a cada tecnología.",criteria:["Usé estructura semántica.","Distinguí las tres tecnologías.","Justifiqué la navegación."],question:"¿Qué tecnología define principalmente el significado del contenido?",options:["CSS","HTML","JavaScript"],correct:1,explanation:"HTML aporta estructura y semántica; CSS presenta y JavaScript interactúa."},
 {id:"w2",title:"Diseño que se adapta",minutes:10,concept:"Una interfaz responsive se acomoda al espacio disponible y respeta las necesidades de las personas. El contenido debe ser legible en pantallas pequeñas sin desplazamiento horizontal.",bullets:["Usa anchos flexibles y espaciado coherente.","Mantén contraste y texto legible.","Comprueba navegación con teclado y tamaños de pantalla distintos."],example:{label:"Una tarjeta flexible",code:".tarjeta {\n  width: min(100%, 36rem);\n  padding: 1rem;\n}\n@media (min-width: 48rem) {\n  .tarjeta { padding: 2rem; }\n}"},practice:"Especifica cómo probarías tu página en móvil y escritorio. Incluye al menos una comprobación de accesibilidad.",criteria:["Consideré dos tamaños.","Verifiqué legibilidad.","Incluí teclado o contraste."],question:"¿Qué estrategia reduce problemas de ancho en móvil?",options:["Fijar todo a 1200px","Ocultar el texto","Usar anchos fluidos con un máximo"],correct:2,explanation:"Un ancho fluido permite ajustarse al espacio y el máximo evita líneas demasiado largas."}
 ]}]};
-export const courses=[arduino,python,web];
+const expandedCourses:Course[] = [
+  {
+    "slug": "matematicas",
+    "title": "Matemáticas para la vida",
+    "area": "Matemáticas",
+    "level": "Fundamentación",
+    "description": "Comprende cantidades, operaciones y proporciones con ejemplos cotidianos.",
+    "outcome": "Resolver y explicar operaciones y comparaciones sencillas.",
+    "color": "blue",
+    "icon": "calculator",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Números y relaciones",
+        "lessons": [
+          {
+            "id": "mat1",
+            "title": "Números y cantidades",
+            "minutes": 8,
+            "concept": "Los números permiten representar cantidades y comparar elementos. Un número tiene un valor que depende de su posición cuando utilizamos el sistema decimal. En 247, el 2 representa dos centenas, el 4 cuatro decenas y el 7 siete unidades.",
+            "bullets": [
+              "Las unidades cuentan objetos individuales.",
+              "Diez unidades forman una decena; diez decenas forman una centena.",
+              "Compara primero las cifras de mayor valor."
+            ],
+            "practice": "Escribe el número 386 como suma de centenas, decenas y unidades. Compara 386 con 368 y explica qué cifra decide cuál es mayor.",
+            "criteria": [
+              "Separé centenas, decenas y unidades.",
+              "Expliqué la comparación."
+            ],
+            "question": "¿Qué valor representa el 4 en el número 472?",
+            "options": [
+              "4 unidades",
+              "40 unidades",
+              "400 unidades"
+            ],
+            "correct": 2,
+            "explanation": "El 4 ocupa la posición de centenas, por lo que equivale a 400."
+          },
+          {
+            "id": "mat2",
+            "title": "Sumar, restar y multiplicar",
+            "minutes": 8,
+            "concept": "Sumar reúne cantidades; restar permite encontrar una diferencia; multiplicar representa grupos de la misma cantidad. Elegir una operación depende de lo que queremos averiguar.",
+            "bullets": [
+              "Para reunir cantidades, suma.",
+              "Para averiguar lo que falta o la diferencia, resta.",
+              "Para calcular varios grupos iguales, multiplica."
+            ],
+            "practice": "Una tienda tiene 4 cajas con 6 lápices en cada una. Vende 9 lápices. Escribe las operaciones y explica cuántos quedan.",
+            "criteria": [
+              "Calculé el total inicial.",
+              "Resté los lápices vendidos.",
+              "Expliqué las operaciones."
+            ],
+            "question": "¿Cuántos lápices hay antes de vender, si hay 4 cajas de 6?",
+            "options": [
+              "10",
+              "24",
+              "46"
+            ],
+            "correct": 1,
+            "explanation": "Cuatro grupos de seis equivalen a 4 × 6 = 24."
+          },
+          {
+            "id": "mat3",
+            "title": "Fracciones y proporciones",
+            "minutes": 8,
+            "concept": "Una fracción representa partes iguales de un entero. El denominador indica en cuántas partes se divide el entero y el numerador cuántas tomamos. Dos fracciones pueden representar la misma cantidad.",
+            "bullets": [
+              "1/2 es una mitad.",
+              "2/4 equivale a 1/2 si el entero tiene el mismo tamaño.",
+              "Una proporción compara cantidades o relaciones."
+            ],
+            "practice": "Imagina una pizza dividida en 8 partes iguales. Escribe la fracción de tres porciones y explica si cuatro porciones equivalen a la mitad.",
+            "criteria": [
+              "Identifiqué las partes totales.",
+              "Escribí una fracción.",
+              "Justifiqué la equivalencia."
+            ],
+            "question": "¿Qué fracción equivale a una mitad?",
+            "options": [
+              "2/4",
+              "1/4",
+              "3/4"
+            ],
+            "correct": 0,
+            "explanation": "Dos de cuatro partes iguales representan la mitad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lectura-escritura",
+    "title": "Leer, entender y comunicar",
+    "area": "Lectura y escritura",
+    "level": "Fundamentación",
+    "description": "Lee con atención, organiza ideas y redacta mensajes claros.",
+    "outcome": "Interpretar un texto breve y expresar una idea con claridad.",
+    "color": "mint",
+    "icon": "pen",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Comprensión y expresión",
+        "lessons": [
+          {
+            "id": "lec1",
+            "title": "Comprender la idea principal",
+            "minutes": 8,
+            "concept": "Un texto suele comunicar una idea principal: el mensaje más importante. Los detalles amplían o explican esa idea. Leer con comprensión implica identificar qué dice el texto, qué ejemplos usa y qué podemos inferir.",
+            "bullets": [
+              "Lee el texto completo antes de decidir su tema.",
+              "Busca ideas que se repiten o relacionan.",
+              "Distingue lo que dice literalmente de tu interpretación."
+            ],
+            "practice": "Lee: «Ana sembró una planta y la regó cada mañana. Después de varias semanas observó nuevas hojas. El cuidado constante ayudó a que creciera». Resume en una oración la idea principal y señala un detalle.",
+            "criteria": [
+              "Escribí una idea principal.",
+              "Seleccioné un detalle del texto."
+            ],
+            "question": "¿Cuál es la idea principal del texto sobre Ana?",
+            "options": [
+              "La planta creció gracias al cuidado constante.",
+              "Ana compró una bicicleta.",
+              "Todas las plantas tienen el mismo tamaño."
+            ],
+            "correct": 0,
+            "explanation": "La última oración relaciona las acciones de cuidado con el crecimiento observado."
+          },
+          {
+            "id": "lec2",
+            "title": "Construir oraciones claras",
+            "minutes": 8,
+            "concept": "Una oración comunica una idea completa. Normalmente contiene algo de lo que hablamos y lo que decimos acerca de ello. El orden, la puntuación y las palabras precisas facilitan la comprensión.",
+            "bullets": [
+              "Empieza con mayúscula y termina con puntuación adecuada.",
+              "Usa verbos que expresen acciones o estados.",
+              "Relee para evitar ambigüedades."
+            ],
+            "practice": "Redacta tres oraciones sobre una actividad que conoces. Revisa que cada una comunique una idea completa y explica cómo las conectaste.",
+            "criteria": [
+              "Escribí tres oraciones.",
+              "Revisé mayúsculas y puntuación.",
+              "Organicé las ideas."
+            ],
+            "question": "¿Cuál expresa una idea completa?",
+            "options": [
+              "En la mañana y",
+              "Los estudiantes leen un libro.",
+              "El color de"
+            ],
+            "correct": 1,
+            "explanation": "La oración tiene un sujeto y un verbo que comunican una acción completa."
+          },
+          {
+            "id": "lec3",
+            "title": "Argumentar con razones",
+            "minutes": 8,
+            "concept": "Una opinión expresa lo que pensamos; una razón explica por qué. La evidencia es información que permite apoyar una afirmación. No basta con repetir nuestra opinión: debemos relacionarla con razones y ejemplos pertinentes.",
+            "bullets": [
+              "Distingue una opinión de un hecho comprobable.",
+              "Explica tu razón con claridad.",
+              "Escucha otras perspectivas y revisa tu idea si aparecen nuevas pruebas."
+            ],
+            "practice": "Elige una actividad que ayude a tu comunidad. Escribe una opinión, dos razones y un ejemplo que respalde una de ellas.",
+            "criteria": [
+              "Expresé una opinión.",
+              "Incluí dos razones.",
+              "Relacioné un ejemplo."
+            ],
+            "question": "¿Cuál es una razón que apoya cuidar un parque?",
+            "options": [
+              "Porque sí.",
+              "No necesito explicarlo.",
+              "Un parque limpio facilita que más personas lo disfruten."
+            ],
+            "correct": 2,
+            "explanation": "La razón establece una relación concreta entre el cuidado y un beneficio."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "naturales",
+    "title": "Ciencia y naturaleza cotidiana",
+    "area": "Ciencias naturales",
+    "level": "Fundamentación",
+    "description": "Observa la naturaleza, formula preguntas y comprende relaciones entre seres vivos y ambiente.",
+    "outcome": "Desarrollar una explicación sencilla basada en observaciones.",
+    "color": "mint",
+    "icon": "leaf",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Observar y explicar",
+        "lessons": [
+          {
+            "id": "nat1",
+            "title": "Observar y formular preguntas",
+            "minutes": 8,
+            "concept": "La ciencia empieza con preguntas sobre fenómenos observables. Las observaciones describen lo que podemos registrar. Una hipótesis propone una explicación que luego se pone a prueba.",
+            "bullets": [
+              "Distingue observar de interpretar.",
+              "Formula preguntas específicas y comprobables.",
+              "Registra los resultados sin cambiarlos para que coincidan con tu idea."
+            ],
+            "practice": "Observa una planta o imagina dos plantas similares, una con más luz que otra. Formula una pregunta comprobable y describe qué observarías durante una semana.",
+            "criteria": [
+              "Describí una observación posible.",
+              "Formulé una pregunta comprobable."
+            ],
+            "question": "¿Cuál es una pregunta científica comprobable?",
+            "options": [
+              "¿Qué planta es más bonita para todos?",
+              "¿Cómo cambia el crecimiento de una planta con distinta cantidad de luz?",
+              "¿Qué planta tiene suerte?"
+            ],
+            "correct": 1,
+            "explanation": "Se pueden comparar observaciones del crecimiento controlando las condiciones."
+          },
+          {
+            "id": "nat2",
+            "title": "Seres vivos y su entorno",
+            "minutes": 8,
+            "concept": "Los seres vivos necesitan recursos del entorno para sobrevivir y crecer. Las plantas fotosintéticas utilizan luz, agua y dióxido de carbono para producir materia orgánica. Animales y plantas interactúan con otros organismos y su ambiente.",
+            "bullets": [
+              "La energía y los recursos sostienen procesos vitales.",
+              "Los ecosistemas incluyen seres vivos y elementos no vivos.",
+              "Los cambios del ambiente pueden modificar las interacciones."
+            ],
+            "practice": "Dibuja o describe un ecosistema cercano. Identifica dos seres vivos, dos elementos no vivos y una interacción entre ellos.",
+            "criteria": [
+              "Identifiqué seres vivos.",
+              "Identifiqué elementos no vivos.",
+              "Expliqué una interacción."
+            ],
+            "question": "¿Cuál es un elemento no vivo de un ecosistema?",
+            "options": [
+              "Una abeja",
+              "Un árbol",
+              "El agua"
+            ],
+            "correct": 2,
+            "explanation": "El agua no está viva, pero participa en las condiciones que necesitan los organismos."
+          },
+          {
+            "id": "nat3",
+            "title": "Materia y cambios",
+            "minutes": 8,
+            "concept": "La materia ocupa espacio y tiene masa. Puede presentarse en diferentes estados. Un cambio físico modifica el estado o la forma sin cambiar la composición química de una sustancia; un cambio químico produce sustancias diferentes.",
+            "bullets": [
+              "El hielo y el agua líquida son estados de la misma sustancia.",
+              "Disolver o cortar suele ser un cambio físico.",
+              "La formación de óxido ejemplifica un cambio químico."
+            ],
+            "practice": "Compara hielo que se derrite y un objeto de hierro que desarrolla óxido. Escribe una explicación de cuál conserva su composición original y cuál cambia.",
+            "criteria": [
+              "Identifiqué un cambio físico.",
+              "Identifiqué un cambio químico.",
+              "Justifiqué la diferencia."
+            ],
+            "question": "¿Qué ocurre cuando el hielo se derrite?",
+            "options": [
+              "Cambia de estado sin dejar de ser agua.",
+              "Se convierte en hierro.",
+              "Desaparece toda su masa."
+            ],
+            "correct": 0,
+            "explanation": "El agua pasa de sólido a líquido conservando su composición."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sociales",
+    "title": "Sociedad, convivencia y ciudadanía",
+    "area": "Ciencias sociales",
+    "level": "Fundamentación",
+    "description": "Explora comunidad, normas de convivencia y lectura crítica de información.",
+    "outcome": "Relacionar participación responsable con situaciones de la vida cotidiana.",
+    "color": "violet",
+    "icon": "users",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Convivir y participar",
+        "lessons": [
+          {
+            "id": "soc1",
+            "title": "Personas y comunidades",
+            "minutes": 8,
+            "concept": "Una comunidad reúne personas vinculadas por un lugar, intereses o actividades compartidas. Sus integrantes pueden tener experiencias distintas y necesidades comunes. Reconocer estas diferencias ayuda a colaborar.",
+            "bullets": [
+              "Una comunidad puede ser territorial o de intereses.",
+              "Las necesidades se identifican escuchando a las personas.",
+              "La colaboración permite resolver problemas compartidos."
+            ],
+            "practice": "Describe tu comunidad sin incluir datos privados. Identifica una necesidad común y una acción colaborativa que podría ayudar.",
+            "criteria": [
+              "Identifiqué una comunidad.",
+              "Describí una necesidad.",
+              "Propuse una acción."
+            ],
+            "question": "¿Qué favorece la colaboración en una comunidad?",
+            "options": [
+              "Ignorar a quienes opinan distinto.",
+              "Escuchar diferentes necesidades y trabajar en acuerdos.",
+              "Imponer una solución sin conversar."
+            ],
+            "correct": 1,
+            "explanation": "Escuchar y acordar ayuda a construir soluciones compartidas."
+          },
+          {
+            "id": "soc2",
+            "title": "Normas, acuerdos y respeto",
+            "minutes": 8,
+            "concept": "Las normas organizan la convivencia y ayudan a proteger derechos. Un acuerdo establece responsabilidades compartidas. El diálogo permite abordar conflictos sin recurrir a la agresión y reconocer las necesidades de las personas involucradas.",
+            "bullets": [
+              "Las reglas deben ser claras y respetuosas.",
+              "Respeta derechos y diferencias.",
+              "Busca soluciones dialogadas y proporcionales."
+            ],
+            "practice": "Imagina que dos grupos quieren utilizar el mismo espacio deportivo. Propón un acuerdo que tenga en cuenta a ambos grupos y explica por qué es justo.",
+            "criteria": [
+              "Consideré ambos grupos.",
+              "Propuse una regla clara.",
+              "Expliqué la razón del acuerdo."
+            ],
+            "question": "¿Qué opción ayuda a resolver el problema?",
+            "options": [
+              "Dejar que un grupo use siempre el espacio.",
+              "Evitar hablar del problema.",
+              "Organizar horarios de común acuerdo."
+            ],
+            "correct": 2,
+            "explanation": "Un acuerdo de horarios reconoce a ambos grupos y facilita la convivencia."
+          },
+          {
+            "id": "soc3",
+            "title": "Leer información con criterio",
+            "minutes": 8,
+            "concept": "Las noticias y los mensajes pueden contener hechos, opiniones o errores. Contrastar la fecha, la fuente y la evidencia ayuda a interpretar la información. No es necesario aceptar una afirmación solo porque circula mucho.",
+            "bullets": [
+              "Identifica quién publica y cuándo.",
+              "Distingue hechos de opiniones.",
+              "Compara fuentes independientes antes de compartir."
+            ],
+            "practice": "Imagina que recibes un mensaje que anuncia el cierre de una vía sin fecha ni fuente. Describe tres comprobaciones que harías antes de compartirlo.",
+            "criteria": [
+              "Comprobaría fecha.",
+              "Buscaría la fuente original.",
+              "Contrastaría otra fuente."
+            ],
+            "question": "¿Qué es mejor hacer antes de compartir un aviso sin fuente?",
+            "options": [
+              "Verificarlo con una fuente confiable.",
+              "Compartirlo de inmediato.",
+              "Cambiarle la fecha."
+            ],
+            "correct": 0,
+            "explanation": "La verificación reduce el riesgo de difundir información incorrecta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "artes",
+    "title": "Arte, creatividad y expresión",
+    "area": "Artes",
+    "level": "Fundamentación",
+    "description": "Explora composición, color y creación expresiva sin necesidad de materiales costosos.",
+    "outcome": "Crear una composición y explicar las decisiones visuales.",
+    "color": "violet",
+    "icon": "palette",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Explorar y crear",
+        "lessons": [
+          {
+            "id": "art1",
+            "title": "Línea, forma y composición",
+            "minutes": 8,
+            "concept": "Las líneas pueden sugerir dirección, movimiento o límites. Las formas organizan el espacio. La composición es la manera en que distribuimos los elementos para crear una imagen comprensible o expresiva.",
+            "bullets": [
+              "Las líneas rectas y curvas crean sensaciones diferentes.",
+              "Las formas pueden ser geométricas u orgánicas.",
+              "El espacio vacío también forma parte de la composición."
+            ],
+            "practice": "Dibuja en papel tres formas y varias líneas. Distribúyelas para que una forma destaque y explica cómo usaste el espacio alrededor.",
+            "criteria": [
+              "Utilicé líneas y formas.",
+              "Elegí un elemento destacado.",
+              "Expliqué la distribución."
+            ],
+            "question": "¿Qué describe la composición visual?",
+            "options": [
+              "Solo el tamaño del papel.",
+              "La distribución de los elementos en una obra.",
+              "El material del lápiz."
+            ],
+            "correct": 1,
+            "explanation": "La composición determina cómo se organizan los elementos en el espacio."
+          },
+          {
+            "id": "art2",
+            "title": "Color, contraste y emoción",
+            "minutes": 8,
+            "concept": "El color permite diferenciar elementos y producir énfasis. El contraste es una diferencia perceptible, como luminosidad o tono. Los efectos emocionales del color dependen también del contexto y de las experiencias personales.",
+            "bullets": [
+              "El contraste facilita destacar una forma.",
+              "Una paleta reúne colores seleccionados.",
+              "El significado del color no es idéntico en todas las culturas."
+            ],
+            "practice": "Imagina una portada para un evento cultural. Elige tres colores, describe cómo harías destacar el texto y explica qué intención comunicativa buscas.",
+            "criteria": [
+              "Elegí tres colores.",
+              "Pensé en el contraste.",
+              "Expliqué la intención."
+            ],
+            "question": "¿Qué ayuda a que un texto sea legible sobre un fondo?",
+            "options": [
+              "Usar exactamente el mismo color.",
+              "Ocultar el texto.",
+              "Crear suficiente contraste."
+            ],
+            "correct": 2,
+            "explanation": "La diferencia de luminosidad u otras propiedades ayuda a distinguir el texto del fondo."
+          },
+          {
+            "id": "art3",
+            "title": "Crear y revisar una obra",
+            "minutes": 8,
+            "concept": "Crear implica experimentar, observar el resultado y decidir cómo mejorarlo. Una revisión respetuosa describe lo que funciona, plantea preguntas y propone cambios sin desvalorizar al autor.",
+            "bullets": [
+              "Define una intención antes de crear.",
+              "Prueba más de una composición.",
+              "Reflexiona sobre las decisiones que tomaste."
+            ],
+            "practice": "Diseña una pequeña imagen que represente una idea importante para ti. Describe una primera versión, una posible mejora y qué comunicaría la versión revisada.",
+            "criteria": [
+              "Definí una idea.",
+              "Propuse una modificación.",
+              "Expliqué su intención."
+            ],
+            "question": "¿Qué es una retroalimentación útil sobre una obra?",
+            "options": [
+              "Describir un aspecto concreto y sugerir una mejora.",
+              "Decir que el autor no tiene talento.",
+              "Copiar la obra sin pensar."
+            ],
+            "correct": 0,
+            "explanation": "La retroalimentación concreta facilita revisar una decisión y seguir aprendiendo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cultura-digital",
+    "title": "Alfabetización y cultura digital",
+    "area": "Cultura digital",
+    "level": "Fundamentación",
+    "description": "Aprende a navegar, identificar información y utilizar herramientas digitales de manera responsable.",
+    "outcome": "Tomar decisiones básicas y seguras al usar dispositivos y servicios digitales.",
+    "color": "amber",
+    "icon": "monitor",
+    "status": "pilot",
+    "resources": [],
+    "modules": [
+      {
+        "title": "Autonomía digital",
+        "lessons": [
+          {
+            "id": "dig1",
+            "title": "Información y dispositivos",
+            "minutes": 8,
+            "concept": "Un dispositivo digital procesa información por medio de programas. Sus aplicaciones permiten realizar tareas diferentes: escribir, buscar, comunicar o crear. Un archivo guarda información para recuperarla más tarde.",
+            "bullets": [
+              "Distingue dispositivo, aplicación y archivo.",
+              "Organiza archivos usando nombres descriptivos.",
+              "Guarda copias de información importante."
+            ],
+            "practice": "Describe una tarea cotidiana que puedes realizar con un dispositivo. Identifica la aplicación que usarías y cómo organizarías el archivo resultante.",
+            "criteria": [
+              "Identifiqué el dispositivo.",
+              "Elegí una aplicación.",
+              "Describí cómo guardaría el archivo."
+            ],
+            "question": "¿Qué es una aplicación?",
+            "options": [
+              "Un programa que permite realizar una tarea.",
+              "Solo un cable de alimentación.",
+              "Un tipo de batería."
+            ],
+            "correct": 0,
+            "explanation": "Las aplicaciones son programas especializados en determinadas tareas."
+          },
+          {
+            "id": "dig2",
+            "title": "Buscar información útil",
+            "minutes": 8,
+            "concept": "Un buscador permite encontrar páginas relacionadas con palabras clave. Un resultado no siempre es correcto o vigente. Para aprender, conviene formular búsquedas precisas y revisar la procedencia y fecha de las fuentes.",
+            "bullets": [
+              "Usa palabras relacionadas con tu pregunta.",
+              "Comprueba la fecha y autoría.",
+              "Contrasta resultados antes de tomar una decisión."
+            ],
+            "practice": "Escribe una búsqueda para aprender a cuidar una planta de jardín. Describe qué características te ayudarían a elegir una fuente y cómo comprobarías otra explicación.",
+            "criteria": [
+              "Escribí una búsqueda precisa.",
+              "Identifiqué una fuente confiable.",
+              "Propuse una comparación."
+            ],
+            "question": "¿Qué acción mejora la búsqueda de información?",
+            "options": [
+              "Aceptar siempre el primer resultado.",
+              "Usar palabras específicas y revisar fuentes.",
+              "Compartir todas las páginas sin leer."
+            ],
+            "correct": 1,
+            "explanation": "Las búsquedas específicas y la revisión de fuentes ayudan a encontrar información pertinente."
+          },
+          {
+            "id": "dig3",
+            "title": "Privacidad y contraseñas",
+            "minutes": 8,
+            "concept": "Una cuenta digital protege tus datos mediante credenciales. Las contraseñas deben ser únicas y difíciles de adivinar. No compartas contraseñas ni códigos de acceso, y utiliza verificación adicional cuando esté disponible.",
+            "bullets": [
+              "Usa contraseñas largas y únicas.",
+              "Desconfía de solicitudes inesperadas de credenciales.",
+              "No introduzcas datos personales en formularios desconocidos."
+            ],
+            "practice": "Imagina que recibes un mensaje que solicita tu contraseña para evitar el cierre de una cuenta. Explica cómo verificarías el aviso sin entregar información sensible.",
+            "criteria": [
+              "Identifiqué un riesgo.",
+              "Propuse entrar por el sitio oficial.",
+              "Evité compartir credenciales."
+            ],
+            "question": "¿Qué debes hacer si un mensaje inesperado pide tu contraseña?",
+            "options": [
+              "Responder con la contraseña.",
+              "Publicar la contraseña en redes.",
+              "No compartirla y verificar el aviso por un canal oficial."
+            ],
+            "correct": 2,
+            "explanation": "Los servicios legítimos no deberían solicitar tu contraseña por mensajes inesperados."
+          }
+        ]
+      }
+    ]
+  }
+];
+export const courses=[arduino,python,web,...expandedCourses];
 export const areas=[
+  ...expandedCourses.map(c=>({name:c.area,desc:c.description,slug:c.slug,icon:c.icon,color:c.color})),
   {name:"Electrónica y robótica",desc:"Circuitos, Arduino y sistemas físicos.",slug:"arduino",icon:"chip",color:"mint"},
   {name:"Programación",desc:"Lógica, Python y resolución de problemas.",slug:"python",icon:"code",color:"blue"},
   {name:"Desarrollo web",desc:"Diseña experiencias para Internet.",slug:"web",icon:"globe",color:"violet"},
