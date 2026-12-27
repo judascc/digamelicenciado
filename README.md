@@ -1,35 +1,32 @@
 # Dígame Licenciado · Campus LPX
 
-Repositorio del motor educativo de Dígame Licenciado, independiente de WordPress y de otras aplicaciones. Next.js 16.2.9, React 19, TypeScript, Tailwind CSS, Supabase SSR preparado.
+Motor de aprendizaje progresivo independiente de WordPress. Next.js, React, TypeScript, Supabase y Vercel. La edad cronológica no determina el nivel educativo: cada ruta tiene área, nivel y conocimientos previos.
 
-## Piloto: qué está funcionando
-- Portal público adaptable; catálogo por áreas, curso Arduino desde cero (4 módulos, 10 lecciones), módulos preliminares de Python y Web (2 lecciones cada uno).
-- LPX tipo scrolling: concepto, ejemplo, reto, criterios, reflexión y pregunta; avance secuencial; retroalimentación, repetición, portafolio autorreportado. No hay certificación verificada.
-- Campus estudiante con estadísticas calculadas a partir del progreso local; sin cuentas reales hasta activar backend.
-- Constructor docente de módulos y lecciones; borrador local y exportación JSON. No publica.
-- Super Admin privado /admin, deniega por defecto. /demo/admin solo muestra estructura y cifras públicas del catálogo/WordPress, sin datos privados ni métricas inventadas.
-- WordPress: consulta API pública (revalidación de 1 hora) y respaldo de artículos/categorías consultados el 27/12/2026. No replica artículos completos ni necesita plugin de pago. Enlace al sitio original y a eventos/tienda.
+## Recorrido
+- Portal público, rutas de Arduino (10 lecciones), Python y Web (2 lecciones cada una), biblioteca WordPress.
+- Registro e inicio de sesión con Supabase Auth; verificación de correo. El piloto sin cuenta no sincroniza datos.
+- Campus compacto; progreso y portafolio de práctica. Tres fichas consecutivas por lección: comprensión, práctica y confirmación. Un intento incorrecto conserva el bloqueo de la siguiente lección e invita a reforzar; la respuesta se valida en la RPC de Supabase.
+- Tutor contextual con explicaciones, ejemplos y pistas a partir de la lección; no es IA generativa ni conserva mensajes.
+- Super Admin privado, estadísticas reales por curso y pares usuario–lección, no notas ni rankings. No se muestran estadísticas inventadas ni datos personales en la vista pública.
+- Colaboración docente pausada, rutas redirigidas y API de envío desactivada; tablas y borradores históricos conservados.
+- Sin cobros ni certificación oficial.
 
 ## Ejecución
 ```bash
 npm ci
-npm run dev
 npm run lint
 npm run test
 npm run build
 ```
 
-## Backend, seguridad y activación (NO aplicada)
-La migración aditiva en supabase/migrations/202612270001_diglic_lpx.sql está preparada, **no autorizada para aplicar**. Usa tablas con prefijo dl_ en public, sin tocar tablas existentes, auth.users ni políticas ajenas. RLS activa, select restringido, RPC con validación transaccional de respuestas/prerrequisitos, roles otorgados solo por propietario. No usar service_role en frontend ni publicarlo. Las evaluaciones son formativas, las reflexiones autorreportadas; no usar como prueba certificada.
+## Backend
+El proyecto educativo tiene las tablas dl_ y RPC de la migración original (no es necesario aplicar nuevos cambios de esquema). Configurar DL_BACKEND_ENABLED=true solo en producción después de revisar RLS, autenticación y privacidad. DL_SITE_URL debe coincidir con el dominio principal; /auth/callback debe estar permitido en Supabase. Las cuentas del piloto son para mayores de edad. Si la confirmación de correo no funciona, revisar SMTP y URL Configuration antes de ampliar el acceso.
 
-1. Revisar y probar la migración en ambiente aislado; pedir autorización antes de aplicarla en la base de producción existente. Verificar tablas, RPC, RLS con dos usuarios y admin.
-2. Confirmar UUID de la misma cuenta propietaria usada en los proyectos anteriores e insertar **solo ese UUID** en dl_admins desde un operador autorizado. Configurar DL_ADMIN_USER_ID y DL_ADMIN_EMAIL en variables privadas del proyecto; nunca en GitHub.
-3. Completar .env.example en variables de despliegue, configurar URLs de redirección de Supabase, confirmación de correo/SMTP y términos de tratamiento de datos. No cambiar site URL global de otros proyectos sin autorización.
-4. Activar DL_BACKEND_ENABLED=true solamente tras validar. Confirmar login, alta, sesión, progreso persistente, postulación, RLS, revisión y admin. Si falta configuración permanece el piloto.
-5. En una siguiente fase: cursos creados por docente revisados y publicados mediante versionado del catálogo; seguimiento/cohorte, rúbricas de evidencias revisadas, proyectos, mecanismos de soporte, eventos, pagos y certificados con revisión.
+### Propietario
+El Super Admin exige usuario autenticado y correo confirmado, UUID en dl_admins y coincidencia exacta con DL_ADMIN_USER_ID y DL_ADMIN_EMAIL configurados privadamente. El propietario debe crear y confirmar primero su cuenta educativa; después el operador debe autorizar exclusivamente ese UUID. No guardar credenciales en GitHub.
 
-## Modelo comercial
-Cursos, talleres, eventos, tienda de tecnología y patrocinios identificados. Reparto docente a definir por contrato, no comprometido. Tabla de transacciones explícitamente de prueba, sin integrar pasarelas ni procesar cobros. No se han creado ingresos ficticios.
-
-## Integración editorial
-WordPress sigue siendo canal de adquisición y publicación. La aplicación consume extractos, mantiene enlaces canónicos originales y enlaza a las páginas existentes. En WordPress, la página Entrar a LPX será el enlace de entrada a la app tras confirmar su URL pública. Evitar redirecciones globales o eliminar contenido.
+### Pendientes
+- Validar el registro, correo y sesión de una cuenta real y probar RLS entre dos cuentas; revisar SMTP para altas públicas.
+- Revisar formalmente la política de datos y el procedimiento de derechos del titular antes de un lanzamiento masivo o atención de menores.
+- Tutor generativo: requiere proveedor, presupuesto, consentimiento, límites de uso y medidas de seguridad. No se contratan servicios.
+- Nuevas áreas, contenido y evaluación adaptativa más profunda requieren versionado y revisión curricular.

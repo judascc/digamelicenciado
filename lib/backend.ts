@@ -17,6 +17,6 @@ export async function identity(){
   const {data:admin}=await supabase.from("dl_admins").select("user_id").eq("user_id",user.id).maybeSingle();
   const isAdmin=!!(admin&&process.env.DL_ADMIN_USER_ID===user.id&&process.env.DL_ADMIN_EMAIL?.toLowerCase()===user.email?.toLowerCase());
   const {data:profile}=await supabase.from("dl_profiles").select("display_name,role").eq("user_id",user.id).maybeSingle();
-  return {supabase,user,isAdmin,role:profile?.role==="teacher"?"teacher":"student",name:profile?.display_name??""};
+  return {supabase,user,isAdmin,role:"student" as const,name:profile?.display_name??""};
 }
 export function sameOrigin(req:Request){const origin=req.headers.get("origin");if(!origin)return false;try{return new URL(origin).origin===new URL(req.url).origin;}catch{return false;}}

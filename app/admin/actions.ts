@@ -1,4 +1,3 @@
 "use server";
-import {identity} from "@/lib/backend";
-import {revalidatePath} from "next/cache";
-export async function review(form:FormData){const s=await identity();if(!s?.isAdmin)throw new Error("Acceso denegado");const type=String(form.get("type")),id=String(form.get("id")),approved=form.get("decision")==="approve";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||!["teacher","draft"].includes(type)||!["approve","reject"].includes(String(form.get("decision"))))throw new Error("Solicitud inválida");const {error}=type==="teacher"?await s.supabase.rpc("dl_review_teacher",{p_user:id,p_approved:approved}):await s.supabase.rpc("dl_review_draft",{p_id:id,p_approved:approved});if(error)throw new Error("No fue posible registrar la revisión");revalidatePath("/admin")}
+// La revisión docente permanece en pausa. Los datos existentes no se eliminan.
+export async function review(){throw new Error("La colaboración docente está en pausa.")}
