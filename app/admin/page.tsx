@@ -1,13 +1,15 @@
 import Link from "next/link";
 import {LockKeyhole} from "lucide-react";
-import {CampusShell,PublicShell} from "@/components/ui";
+import {CampusShell} from "@/components/ui";
 import {identity} from "@/lib/backend";
+import {redirect} from "next/navigation";
+import {signOut} from "@/app/acceso/actions";
 import {allLessons,courses} from "@/lib/curriculum";
 import AdminDashboard from "@/components/AdminDashboard";
 function sevenDaysAgo(){return new Date(Date.now()-7*86400000).toISOString();}
 export const dynamic="force-dynamic";
 export const metadata={title:"Super Admin",robots:{index:false,follow:false}};
-export default async function Admin(){const s=await identity();if(!s?.isAdmin)return <PublicShell><section className="wrap section access-wrap"><div className="panel access-card"><span className="icon-box mint"><LockKeyhole size={30}/></span><h1>Administración privada</h1><p>Acceso exclusivo del propietario autorizado. Inicia sesión con tu cuenta verificada.</p><Link href="/acceso" className="btn primary block">Iniciar sesión</Link></div></section></PublicShell>;
+export default async function Admin(){const s=await identity();if(!s)redirect("/acceso?destino=admin");if(!s.isAdmin)return <CampusShell active="perfil"><div className="panel access-card"><span className="icon-box mint"><LockKeyhole size={30}/></span><h1>Administración privada</h1><p>Tu sesión actual no corresponde al propietario autorizado. Los permisos del estudiante no permiten consultar estas estadísticas.</p><form action={signOut}><input type="hidden" name="destination" value="admin"/><button className="btn primary block">Cambiar a la cuenta propietaria</button></form><Link href="/campus" className="btn secondary block">Volver a mi campus</Link></div></CampusShell>;
  const c=s.supabase;
  const count=async(q:PromiseLike<{error:unknown;count:number|null}>)=>{const r=await q;return r.error?null:r.count};
  const since=sevenDaysAgo();
