@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Robotics credentials (local only)
+**/secrets.h
+**/gateway.env
+__pycache__/
+.venv/

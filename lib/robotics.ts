@@ -1,4 +1,4 @@
-export const explorer = {id:"explorer-001",name:"Explorer 001",board:"ESP32 DevKit V1",firmware:"0.1.0-propuesta"} as const;
+export const explorer = {id:"explorer-001",name:"Explorer 001",board:"ESP32 DevKit V1 + ESP32-CAM",firmware:"1.1.0-propuesta"} as const;
 export const sensors = [
   {name:"HC-SR04",metric:"Distancia frontal",unit:"cm",state:"Por verificar"},
   {name:"DHT11",metric:"Temperatura / humedad",unit:"°C / %",state:"Por verificar"},
@@ -26,3 +26,21 @@ export function validTelemetry(input:unknown):input is Sample {
   return Object.keys(o).length===6&&Object.entries(ranges).every(([key,[min,max]])=>o[key]===null||(typeof o[key]==="number"&&Number.isFinite(o[key])&&Number(o[key])>=min&&Number(o[key])<=max))&&(o.motion===null||typeof o.motion==="boolean");
 }
 export const labStatus={mode:"locked",physicalCommands:false,telemetryIngestion:false,firmwareUpdates:false,mqttConnected:false,mcpConnected:false} as const;
+export type Component="main"|"camera";
+export type Envelope={version:1;robot_id:"explorer-001";component:Component;boot_id:string;seq:number;observed_at:string;firmware_version:string;uptime_seconds:number;camera_ready:boolean|null;metrics:Sample};
+export type RealSample=Sample&{component:Component;observed_at:string;received_at:string;firmware_version:string;uptime_seconds:number;camera_ready:boolean|null};
+export function validateEnvelope(input:unknown,now=Date.now()):input is Envelope{
+ if(!input||typeof input!=="object"||Array.isArray(input))return false;
+ const o=input as Record<string,unknown>;
+ if(Object.keys(o).length!==10||o.version!==1||o.robot_id!=="explorer-001"||!(o.component==="main"||o.component==="camera"))return false;
+ if(typeof o.boot_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(o.boot_id))return false;
+ if(typeof o.seq!=="number"||!Number.isSafeInteger(o.seq)||o.seq<0||typeof o.uptime_seconds!=="number"||!Number.isSafeInteger(o.uptime_seconds)||o.uptime_seconds<0)return false;
+ if(typeof o.firmware_version!=="string"||!/^[a-zA-Z0-9._-]{1,40}$/.test(o.firmware_version))return false;
+ if(typeof o.observed_at!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(o.observed_at)||!Number.isFinite(Date.parse(o.observed_at))||Math.abs(now-Date.parse(o.observed_at))>120000)return false;
+ if(!validTelemetry(o.metrics))return false;
+ if(o.component==="camera"&&(typeof o.camera_ready!=="boolean"||o.metrics.distance_cm!==null))return false;
+ if(o.component==="main"&&o.camera_ready!==null)return false;
+ if(o.metrics.rssi_dbm!==null&&!Number.isInteger(o.metrics.rssi_dbm))return false;
+ if(o.metrics.soil_adc!==null&&!Number.isInteger(o.metrics.soil_adc))return false;
+ return true;
+}

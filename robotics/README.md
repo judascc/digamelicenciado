@@ -1,28 +1,47 @@
-# Robótica IA — Explorer 001
+# Explorer 001 v1.1 — Laboratorio de solo lectura
 
-## Estado de entrega
-- Portal público: /robotica-ia; laboratorio propietario: /admin/robotica-ia.
-- Simulación explícita en memoria del navegador, exportación JSON manual, sin publicación MQTT, sin órdenes físicas.
-- GET /api/robotica/status requiere sesión confirmada y dl_is_admin(); devuelve el bloqueo.
-- POST /api/robotica/telemetry devuelve 503 sin persistir ni publicar mensajes.
-- supabase/pending/robotica_ia.sql es un borrador no ejecutado, fuera de las migraciones automáticas. No modifica tablas LPX.
-- Firmware serial de telemetría sin pines asignados ni salidas físicas. No se compiló ni flasheó.
+## Archivos
+- `explorer-001/main_telemetry/`: ESP32 DevKit; HC-SR04, RSSI y estado, sin órdenes.
+- `explorer-001/camera_telemetry/`: AI Thinker; inicialización de cámara y RSSI, sin vídeo, flash ni órdenes.
+- `gateway/`: suscriptor MQTT Python que valida tópico, frescura y origen; por defecto imprime únicamente; modo --send explícito.
+- `supabase/pending/robotica_ia.sql`: SQL de la migración aditiva autorizada; consultar historial remoto antes de intentar reaplicarla.
+- APIs: GET /api/robotica/status requiere propietario; POST /api/robotica/telemetry requiere configuración privada.
+- El Super Admin consulta las últimas 60 lecturas de cada componente y distingue datos simulados de reales. Las simulaciones no se guardan.
 
-## Arquitectura objetivo (no conectada)
-ESP32 -> MQTT sobre TLS -> gateway persistente (WSL/FastAPI o servicio existente) -> validación -> Supabase -> API de lectura autenticada -> Super Admin / MCP de solo lectura.
-Vercel sirve UI y endpoints HTTP; no mantener una conexión MQTT permanente en una función serverless. Usar broker privado con ACL individuales, nunca un tópico público de prueba. MQTT: prefijo privado dl/robots/{device-id}/telemetry/v1, QoS 1, sin retención. No implementar suscripción de comandos en el ESP32 de esta fase. La cámara queda excluida de la ingesta inicial.
+## 1. Seguridad física
+Guardar copias del firmware anterior. Desconectar BATERÍA / alimentación de potencia de motores, no confiar exclusivamente en software. Verificar jumpers ENA/ENB y adaptación eléctrica del sensor ECHO al nivel del ESP32 antes de conectar. Estos sketches sustituyen temporalmente el movimiento y el vídeo; nunca enviar comandos, no hacer OTA. Compilar y probar primero sin actuadores. No se ha verificado el hardware ni compilado para la placa real.
 
-## Contrato propuesto
-Sobre: version=1, robot_id, boot_id UUID, seq entero no negativo, observed_at UTC, metrics (distance_cm, temperature_c, humidity_pct, rssi_dbm, soil_adc, motion). Valores desconocidos son null. Rechazar valores fuera de rango, campos inesperados, mensajes grandes, tiempos anómalos, robots no registrados y duplicados; received_at lo define servidor. Límite inicial 1 muestra/5s por robot, retención a acordar. No almacenar llaves ni imágenes.
-El gateway vincula identidad del dispositivo a robot_id mediante credencial individual, rotación y ACL; no confiar en robot_id enviado por el cliente. No usar service_role en firmware ni navegador.
+## 2. HiveMQ
+Rotar las contraseñas Wi-Fi y MQTT compartidas. Crear tres credenciales privadas, una por componente y una para el gateway, si el plan existente admite ACL por tópico; si no, mantener el piloto desconectado hasta disponer de un broker aislado. No contratar un plan.
+- ESP32 principal: publicar exclusivamente en `dl/robots/explorer-001/main/telemetry/v1`.
+- ESP32-CAM: publicar exclusivamente en `dl/robots/explorer-001/camera/telemetry/v1`.
+- Gateway: suscribirse exclusivamente a ambos tópicos, sin permisos de publicación.
+- TLS puerto 8883, certificado raíz verificado del proveedor, sin setInsecure(). QoS 0 (PubSubClient), sin retención.
+- No abrir puertos LAN ni publicar vídeo.
 
-## MCP propuesto
-Herramientas futuras, aún no registradas: list_robots, get_robot_status, get_telemetry (rango limitado), get_firmware_metadata, simulate_command. Autenticación del propietario, mínimos permisos, sin herramienta de movimiento/flash. API/MCP real requiere implementación, pruebas y autorización posterior.
+## 3. Arduino IDE
+Abrir cada .ino en su carpeta; instalar PubSubClient y el core ESP32 de Espressif que incluya esp_camera. Seleccionar la placa ESP32 Dev Module o AI Thinker ESP32-CAM, respectivamente. Copiar secrets.example.h a secrets.h localmente; rellenar nueva credencial de cada dispositivo, SSID y CA raíz verificada. No compartir el archivo. Compilar primero; no flashear hasta confirmar el banco seguro y no conectar motores. Monitor serial a 115200: se imprimirá un JSON de telemetría tras sincronizar el reloj y conectar MQTT.
 
-## Seguridad y pruebas
-1. Confirmar placa, GPIO, alimentación, ubicación, conexiones e interruptor físico; dejar alimentación del motor desconectada. Confirmar adaptación de nivel del HC-SR04 al ESP32.
-2. Validar firmware en banco, sin motores, una lectura por sensor, unidades y calibración. DHT11 y ultrasonido deben informar fallo como null.
-3. Autorizar SQL por separado; revisar grants/RLS y probar anon, estudiante y propietario. No activar ingesta hasta definir credenciales y validar anti-replay.
-4. Verificar MQTT/TLS y gateway primero solo lectura; comprobar desconexiones y lecturas atrasadas. No actualizar OTA por internet hasta verificar firma, rollback y recuperación.
-5. Movimiento requiere otro diseño y aprobación: parada física y watchdog local, límites mecánicos, detección de obstáculos en la dirección del movimiento, tiempo máximo de orden, parada por pérdida de señal, área despejada. Los 25 cm de la simulación son ilustrativos, no un umbral validado para el carrito.
-6. Pruebas web: página pública; redirección de visitante y rechazo de estudiante en administración; la API deniega accesos; modo real sin datos; modo simulado aislado, exportación y STOP.
+## 4. Gateway WSL
+Desde robotics/gateway:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp gateway.env.example gateway.env
+chmod 600 gateway.env
+# Editar gateway.env localmente, sin subirlo a GitHub.
+set -a; source gateway.env; set +a
+python gateway.py
+```
+Este modo solo lee e imprime. Si hay muestras válidas se comprueba que la conexión funciona. No se guarda nada.
+
+## 5. Activación de ingesta (solo tras pruebas de banco y permisos de broker)
+Generar un token con `openssl rand -hex 32` en WSL. Guardarlo localmente y poner el mismo token en gateway.env como ROBOT_GATEWAY_TOKEN y en Vercel como DL_ROBOT_GATEWAY_TOKEN (Secret, Production). Configurar DL_ROBOT_SUPABASE_SECRET como clave de servidor de Supabase (nunca en ESP32, gateway o cliente). Activar DL_ROBOT_INGEST_ENABLED=true solo en Production; redeploy necesario.
+La API comprueba token, versión, tipo/tamaño, reloj, robot y componente; la DB deduplica con UUID de arranque/seq y ventana de cinco segundos. No acepta órdenes. La clave de servidor debe custodiarse estrictamente. El gateway se limita al dominio de producción, no sigue redirecciones.
+```bash
+python gateway.py --send
+```
+Comprobar HTTP 201, abrir el Super Admin, seleccionar Datos reales y componente. Si aparecen 503, no se almacena ninguna medición. Si el reloj está desfasado >120 s, se rechaza el mensaje. Detener el gateway con Ctrl+C.
+## Límites
+El alta Explorer es configuración, no prueba de conexión; sin filas de telemetría no hay medidas reales. Wi-Fi y sensor HC-SR04 se reportan; otros sensores son null. La cámara solo anuncia la inicialización. No hay inferencia de distancia segura, navegación, streaming, endpoint de comandos, servicio pagado ni MCP específico; ChatGPT puede consultar mediante la conexión existente de Supabase. Definir retención antes de operar 24/7 (hasta 34.560 registros/día si ambas placas publican cada 5 segundos).
