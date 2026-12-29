@@ -1,4 +1,4 @@
-// Telemetry-only bench firmware. DISCONNECT MOTOR POWER, remove enable jumpers as appropriate.
+// Explorer 001 v1.3 - telemetry-only bench firmware. DISCONNECT MOTOR POWER, remove enable jumpers as appropriate.
 // No MQTT subscription, no motion logic and no automatic navigation.
 #include "telemetry_mqtt.h"
 #include <initializer_list>

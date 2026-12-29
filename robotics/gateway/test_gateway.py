@@ -16,3 +16,15 @@ class GatewayTests(unittest.TestCase):
     def test_reject_stale(self):
         self.x["observed_at"]="2000-01-01T00:00:00Z"
         self.assertIsNone(valid(self.topic,json.dumps(self.x).encode()))
+
+class CameraFrameTests(unittest.TestCase):
+    def test_frame(self):
+        import time
+        from gateway import valid_frame
+        stamp=str(int(time.time())).encode()
+        jpeg=b"\xff\xd8test\xff\xd9"
+        self.assertEqual(valid_frame(stamp+b"\n"+jpeg),(stamp.decode(),jpeg))
+        self.assertIsNone(valid_frame(stamp+b"\n"+jpeg,True))
+        self.assertIsNone(valid_frame(b"1000000000\n"+jpeg))
+        self.assertIsNone(valid_frame(stamp+b"\nnot jpeg"))
+        self.assertIsNone(valid_frame(stamp+b"\n"+b"\xff\xd8"+b"x"*41000+b"\xff\xd9"))

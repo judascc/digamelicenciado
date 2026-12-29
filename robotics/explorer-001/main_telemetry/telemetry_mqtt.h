@@ -1,4 +1,4 @@
-// Explorer 001 v1.1.0: telemetry-only (never subscribes or publishes commands).
+// Explorer 001 v1.3.0: telemetry-only (never subscribes or publishes commands).
 // Use separate broker credentials for each physical component and exact-topic ACLs.
 #pragma once
 #include <Arduino.h>
@@ -14,7 +14,7 @@ static PubSubClient mqtt(tls);
 static char bootId[37];
 static uint32_t nextSeq = 0;
 static uint32_t lastTick = 0, lastConnect = 0;
-static const char* FIRMWARE = "1.1.0";
+static const char* FIRMWARE = "1.3.0";
 static char clientId[64];
 static char topic[96];
 static void startTelemetry(const char* component) {
@@ -44,7 +44,7 @@ static bool readyToPublish() {
     Serial.println("MQTT telemetry connected");
   }
   mqtt.loop();
-  if((uint32_t)(millis()-lastTick)<5000)return false;
+  if((uint32_t)(millis()-lastTick)<15000)return false;
   lastTick=millis();
   return true;
 }
